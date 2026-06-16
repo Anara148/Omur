@@ -26,8 +26,7 @@ class VideoMaterialSerializer(serializers.ModelSerializer):
     class Meta:
         model = VideoMaterial
         fields = ("title", "description", "thumbnail", "video_url")
-
-
+        
 class RecommendedSpecialistSerializer(serializers.ModelSerializer):
     class Meta:
         model = RecommendedSpecialist
