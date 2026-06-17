@@ -7,11 +7,15 @@ from app.settings.models import (
     VideoMaterial,
     RecommendedSpecialist,
     PreparationArticle,
-    PreparationArticleImage,
     FAQ,
     ServiceCategory,
     Service,
-    Specialist
+    Specialist,
+    ClinicLeader,
+    AboutClinic,
+    WhyUs,
+    ClinicHistory,
+    Event,
 )
 
 @register(TherapyPage)
@@ -55,6 +59,32 @@ class ServiceCategoryTranslationOptions(TranslationOptions):
 class ServiceTranslationOptions(TranslationOptions):
     fields = ("name", "description")
 
+
 @register(Specialist)
 class SpecialistTranslationOptions(TranslationOptions):
     fields = ("full_name", "specialization")
+
+
+@register(ClinicLeader)
+class ClinicLeaderTranslationOptions(TranslationOptions):
+    fields = ("full_name", "position", "description")
+
+
+@register(AboutClinic)
+class AboutClinicTranslationOptions(TranslationOptions):
+    fields = ("mission", "values")
+
+
+@register(ClinicHistory)
+class ClinicHistoryTranslationOptions(TranslationOptions):
+    fields = ("title", "description")
+
+
+@register(Event)
+class EventTranslationOptions(TranslationOptions):
+    fields = ("title", "description")
+
+
+@register(WhyUs)
+class WhyUsTranslationOptions(TranslationOptions):
+    fields = ("title", "description")

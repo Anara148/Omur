@@ -14,6 +14,14 @@ from app.settings.models import (
     ServiceCategory,
     Service,
     Specialist,
+    ClinicLeader,
+    AboutClinic,
+    AboutClinicImage,
+    ClinicHistory,
+    ClinicHistoryImage,
+    Event,
+    EventImage,
+    WhyUs,
 )
 
 class PatientTipSerializer(serializers.ModelSerializer):
@@ -127,4 +135,58 @@ class ServiceCategorySerializer(serializers.ModelSerializer):
 class SpecialistSerializer(serializers.ModelSerializer):
     class Meta:
         model = Specialist
-        fields = ("id", "full_name", "specialization", "experience", "photo", "order")
+        fields = ("id", "full_name", "specialization", "specialist_type", "experience", "description", "photo", "order")
+
+
+class ClinicLeaderSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = ClinicLeader
+        fields = ("id", "full_name", "position", "description", "photo")
+
+
+class AboutClinicImageSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = AboutClinicImage
+        fields = ("id", "image", "sort_order")
+
+
+class AboutClinicSerializer(serializers.ModelSerializer):
+    images = AboutClinicImageSerializer(many=True, read_only=True)
+
+    class Meta:
+        model = AboutClinic
+        fields = ("id", "mission", "values", "images")
+
+
+class ClinicHistoryImageSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = ClinicHistoryImage
+        fields = ("id", "image", "sort_order")
+
+
+class ClinicHistorySerializer(serializers.ModelSerializer):
+    images = ClinicHistoryImageSerializer(many=True, read_only=True)
+
+    class Meta:
+        model = ClinicHistory
+        fields = ("id", "title", "description", "order", "images")
+
+
+class EventImageSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = EventImage
+        fields = ("id", "image", "sort_order")
+
+
+class EventSerializer(serializers.ModelSerializer):
+    images = EventImageSerializer(many=True, read_only=True)
+
+    class Meta:
+        model = Event
+        fields = ("id", "title", "description", "order", "images")
+
+
+class WhyUsSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = WhyUs
+        fields = ("id", "icon", "title", "description", "order")

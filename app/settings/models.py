@@ -1,4 +1,6 @@
 from django.db import models
+# from  import ServiceType, SpecialistType
+from app.settings.enum import ServiceType, SpecialistType
 
 
 class TherapyPage(models.Model):
@@ -132,6 +134,7 @@ class FAQ(BaseModel):
 class ServiceCategory(models.Model):
     name = models.CharField(max_length=255, verbose_name="Название")
     slug = models.SlugField(unique=True, verbose_name="URL-имя")
+    service_type = models.CharField(max_length=50, choices=ServiceType.choices, verbose_name="Тип услуги")
     order = models.PositiveIntegerField(default=0, verbose_name="Порядок")
 
     class Meta:
@@ -144,18 +147,10 @@ class ServiceCategory(models.Model):
 
 
 class Service(models.Model):
-    category = models.ForeignKey(
-        ServiceCategory,
-        on_delete=models.CASCADE,
-        related_name="services",
-        verbose_name="Категория",
-    )
+    category = models.ForeignKey(ServiceCategory, on_delete=models.CASCADE, related_name="services", verbose_name="Категория")
     name = models.CharField(max_length=255, verbose_name="Название услуги")
     description = models.TextField(verbose_name="Описание")
-    image = models.ImageField(
-        upload_to="services/", blank=True, null=True, verbose_name="Изображение"
-    )
-    is_active = models.BooleanField(default=True, verbose_name="Активна")
+    image = models.ImageField(upload_to="services/", blank=True, null=True, verbose_name="Изображение")
     order = models.PositiveIntegerField(default=0, verbose_name="Порядок")
     created_at = models.DateTimeField(auto_now_add=True, verbose_name="Дата создания")
 
@@ -168,11 +163,12 @@ class Service(models.Model):
         return self.name
 
 
-
 class Specialist(models.Model):
     full_name = models.CharField(max_length=255, verbose_name="ФИО")
     specialization = models.CharField(max_length=255, verbose_name="Специализация")
+    specialist_type = models.CharField(max_length=50, choices=SpecialistType.choices, verbose_name="Тип специалиста")
     experience = models.CharField(max_length=255, verbose_name="Стаж")
+    description = models.TextField(blank=True, verbose_name="Описание")
     photo = models.ImageField(upload_to="specialists/", verbose_name="Фото")
     order = models.PositiveIntegerField(default=0, verbose_name="Порядок")
 
@@ -183,3 +179,105 @@ class Specialist(models.Model):
 
     def __str__(self):
         return self.full_name
+
+
+class ClinicLeader(models.Model):
+    full_name = models.CharField(max_length=255, verbose_name="ФИО")
+    position = models.CharField(max_length=255, verbose_name="Должность")
+    description = models.TextField(verbose_name="Описание")
+    photo = models.ImageField(upload_to="about/leader/", blank=True, null=True, verbose_name="Фото")
+
+    class Meta:
+        verbose_name = "Руководитель клиники"
+        verbose_name_plural = "Руководитель клиники"
+
+    def __str__(self):
+        return self.full_name
+
+
+class AboutClinic(models.Model):
+    mission = models.TextField(verbose_name="Миссия")
+    values = models.TextField(verbose_name="Ценности")
+
+    class Meta:
+        verbose_name = "О клинике"
+        verbose_name_plural = "О клинике"
+
+    def __str__(self):
+        return "О клинике"
+
+
+class AboutClinicImage(models.Model):
+    about_clinic = models.ForeignKey(AboutClinic, on_delete=models.CASCADE, related_name="images", verbose_name="О клинике")
+    image = models.ImageField(upload_to="about/clinic/", verbose_name="Изображение")
+    sort_order = models.PositiveIntegerField(default=0, verbose_name="Порядок")
+
+    class Meta:
+        verbose_name = "Фото о клинике"
+        verbose_name_plural = "Фото о клинике"
+        ordering = ["sort_order", "id"]
+
+
+class ClinicHistory(models.Model):
+    title = models.CharField(max_length=255, verbose_name="Заголовок")
+    description = models.TextField(verbose_name="Описание")
+    order = models.PositiveIntegerField(default=0, verbose_name="Порядок")
+
+    class Meta:
+        verbose_name = "История"
+        verbose_name_plural = "История"
+        ordering = ["order"]
+
+    def __str__(self):
+        return self.title
+
+
+class ClinicHistoryImage(models.Model):
+    clinic_history = models.ForeignKey(ClinicHistory, on_delete=models.CASCADE, related_name="images", verbose_name="История")
+    image = models.ImageField(upload_to="about/history/", verbose_name="Изображение")
+    sort_order = models.PositiveIntegerField(default=0, verbose_name="Порядок")
+
+    class Meta:
+        verbose_name = "Фото истории"
+        verbose_name_plural = "Фото истории"
+        ordering = ["sort_order", "id"]
+
+
+class Event(models.Model):
+    title = models.CharField(max_length=255, verbose_name="Заголовок")
+    description = models.TextField(verbose_name="Описание")
+    order = models.PositiveIntegerField(default=0, verbose_name="Порядок")
+
+    class Meta:
+        verbose_name = "Мероприятие"
+        verbose_name_plural = "Мероприятия"
+        ordering = ["order"]
+
+    def __str__(self):
+        return self.title
+
+
+class EventImage(models.Model):
+    event = models.ForeignKey(Event, on_delete=models.CASCADE, related_name="images", verbose_name="Мероприятие")
+    image = models.ImageField(upload_to="events/", verbose_name="Изображение")
+    sort_order = models.PositiveIntegerField(default=0, verbose_name="Порядок")
+
+    class Meta:
+        verbose_name = "Фото мероприятия"
+        verbose_name_plural = "Фото мероприятий"
+        ordering = ["sort_order", "id"]
+
+
+class WhyUs(models.Model):
+    icon = models.ImageField(upload_to="about/why_us/", blank=True, null=True, verbose_name="Иконка")
+    title = models.CharField(max_length=255, verbose_name="Заголовок")
+    description = models.CharField(max_length=500, verbose_name="Описание")
+    order = models.PositiveIntegerField(default=0, verbose_name="Порядок")
+
+    class Meta:
+        verbose_name = "Почему выбирают нас"
+        verbose_name_plural = "Почему выбирают нас"
+        ordering = ["order"]
+
+    def __str__(self):
+        return self.title

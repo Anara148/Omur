@@ -10,7 +10,12 @@ from app.settings.views import (
     FAQViewSet,
     ServiceCategoryViewSet,
     ServiceViewSet,
-    SpecialistViewSet
+    SpecialistViewSet,
+    ClinicLeaderViewSet,
+    AboutClinicViewSet,
+    WhyUsViewSet,
+    ClinicHistoryViewSet,
+    EventViewSet,
 )
 
 router = DefaultRouter()
@@ -23,6 +28,11 @@ router.register("faqs", FAQViewSet, basename="faqs")
 router.register("services", ServiceCategoryViewSet, basename="service-category")
 router.register("services-detail", ServiceViewSet, basename="service")
 router.register("specialists", SpecialistViewSet, basename="specialist")
+router.register("clinic-leader", ClinicLeaderViewSet, basename="clinic-leader")
+router.register("about-clinic", AboutClinicViewSet, basename="about-clinic")
+router.register("clinic-history", ClinicHistoryViewSet, basename="clinic-history")
+router.register("events", EventViewSet, basename="event")
+router.register("why-us", WhyUsViewSet, basename="why-us")
 
 
 urlpatterns = router.urls
