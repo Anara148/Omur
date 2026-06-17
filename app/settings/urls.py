@@ -16,6 +16,7 @@ from app.settings.views import (
     WhyUsViewSet,
     ClinicHistoryViewSet,
     EventViewSet,
+    MainPageView,
 )
 
 router = DefaultRouter()
@@ -36,3 +37,6 @@ router.register("why-us", WhyUsViewSet, basename="why-us")
 
 
 urlpatterns = router.urls
+urlpatterns = [
+    path("main-page/", MainPageView.as_view(), name="main-page"),
+] + router.urls

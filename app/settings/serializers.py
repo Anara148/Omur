@@ -22,6 +22,8 @@ from app.settings.models import (
     Event,
     EventImage,
     WhyUs,
+    MainService,
+    MainPatientTip,
 )
 
 class PatientTipSerializer(serializers.ModelSerializer):
@@ -190,3 +192,25 @@ class WhyUsSerializer(serializers.ModelSerializer):
     class Meta:
         model = WhyUs
         fields = ("id", "icon", "title", "description", "order")
+
+
+class MainServiceSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = MainService
+        fields = ("id", 
+                  "title", 
+                  "title_ky",
+                  "description", 
+                  "description_ky",
+                  "order")
+
+class MainPatientTipSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = MainPatientTip
+        fields = ("id", 
+                  "title", 
+                  "title_ky",
+                  "description", 
+                  "description_ky",
+                  "image", 
+                  "order")

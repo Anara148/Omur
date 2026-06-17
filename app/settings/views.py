@@ -2,6 +2,7 @@ from rest_framework import mixins, viewsets
 from rest_framework.response import Response
 from rest_framework.decorators import action
 from app.settings.enum import ServiceType, SpecialistType
+from rest_framework.views import APIView
 
 from app.settings.models import (
     TherapyPage,
@@ -18,6 +19,8 @@ from app.settings.models import (
     WhyUs,
     ClinicHistory,
     Event,
+    MainService, 
+    MainPatientTip,
 )
 from app.settings.serializers import (
     TherapyPageSerializer,
@@ -34,6 +37,8 @@ from app.settings.serializers import (
     WhyUsSerializer,
     ClinicHistorySerializer,
     EventSerializer,
+    MainServiceSerializer, 
+    MainPatientTipSerializer,
 )
 
 
@@ -138,3 +143,15 @@ class EventViewSet(mixins.ListModelMixin, viewsets.GenericViewSet):
 class WhyUsViewSet(mixins.ListModelMixin, viewsets.GenericViewSet):
     queryset = WhyUs.objects.all()
     serializer_class = WhyUsSerializer
+
+
+
+class MainPageView(APIView):
+    def get(self, request):
+        services = MainService.objects.filter(is_active=True).order_by("order")
+        tips = MainPatientTip.objects.filter(is_active=True).order_by("order")
+
+        return Response({
+            "services": MainServiceSerializer(services, many=True).data,
+            "tips": MainPatientTipSerializer(tips, many=True).data,
+        })

@@ -16,6 +16,8 @@ from app.settings.models import (
     WhyUs,
     ClinicHistory,
     Event,
+    MainService, 
+    MainPatientTip,
 )
 
 @register(TherapyPage)
@@ -87,4 +89,13 @@ class EventTranslationOptions(TranslationOptions):
 
 @register(WhyUs)
 class WhyUsTranslationOptions(TranslationOptions):
+    fields = ("title", "description")
+
+
+@register(MainService)
+class MainServiceTranslationOptions(TranslationOptions):
+    fields = ("title", "description")
+
+@register(MainPatientTip)
+class MainPatientTipTranslationOptions(TranslationOptions):
     fields = ("title", "description")

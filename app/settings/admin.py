@@ -23,6 +23,8 @@ from app.settings.models import (
     Event,
     EventImage,
     WhyUs,
+    MainService, 
+    MainPatientTip,
 )
 
 class ServiceInline(TranslationTabularInline):
@@ -149,4 +151,17 @@ class EventAdmin(TabbedTranslationAdmin):
 class WhyUsAdmin(TabbedTranslationAdmin):
     list_display = ("title", "description", "order")
     list_editable = ("order",)
+    search_fields = ("title",)
+
+
+@admin.register(MainService)
+class MainServiceAdmin(TabbedTranslationAdmin):
+    list_display = ("title", "order", "is_active")
+    list_filter = ("is_active",)
+    search_fields = ("title",)
+
+@admin.register(MainPatientTip)
+class MainPatientTipAdmin(TabbedTranslationAdmin):
+    list_display = ("title", "order", "is_active")
+    list_filter = ("is_active",)
     search_fields = ("title",)

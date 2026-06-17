@@ -281,3 +281,39 @@ class WhyUs(models.Model):
 
     def __str__(self):
         return self.title
+    
+
+class MainService(models.Model):
+    title = models.CharField(max_length=255, verbose_name="Заголовок")
+    description = models.TextField(verbose_name="Описание")
+    order = models.PositiveIntegerField(default=0, verbose_name="Порядок")
+    is_active = models.BooleanField(default=True, verbose_name="Активно")
+
+    class Meta:
+        verbose_name = "Услуга на главной"
+        verbose_name_plural = "Услуги на главной"
+        ordering = ["order"]
+
+    def __str__(self):
+        return self.title
+
+
+class MainPatientTip(models.Model):
+    title = models.CharField(max_length=255, verbose_name="Заголовок")
+    description = models.TextField(verbose_name="Описание")
+    image = models.ImageField(
+        upload_to="main_tips/",
+        blank=True,
+        null=True,
+        verbose_name="Изображение"
+    )
+    order = models.PositiveIntegerField(default=0, verbose_name="Порядок")
+    is_active = models.BooleanField(default=True, verbose_name="Активно")
+
+    class Meta:
+        verbose_name = "Совет на главной"
+        verbose_name_plural = "Советы на главной"
+        ordering = ["order"]
+
+    def __str__(self):
+        return self.title
