@@ -146,11 +146,11 @@ class WhyUsViewSet(mixins.ListModelMixin, viewsets.GenericViewSet):
 
 
 
-class MainPageView(APIView):
-    def get(self, request):
+class MainPageViewSet(viewsets.GenericViewSet):
+    @action(detail=False, methods=["get"], url_path="main-page")
+    def main_page(self, request):
         services = MainService.objects.filter(is_active=True).order_by("order")
         tips = MainPatientTip.objects.filter(is_active=True).order_by("order")
-
         return Response({
             "services": MainServiceSerializer(services, many=True).data,
             "tips": MainPatientTipSerializer(tips, many=True).data,
